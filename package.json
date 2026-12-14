@@ -1,0 +1,56 @@
+{
+  "name": "audio-wav-editor",
+  "version": "1.28.0",
+  "private": true,
+  "description": "Audio WAV Editor",
+  "author": "Audio WAV Editor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder --mac --win"
+  },
+  "dependencies": {
+    "lamejs": "1.2.1",
+    "libflacjs": "5.6.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.audiowaveditor.app",
+    "productName": "Audio WAV Editor",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "logo.png",
+      "Splash.jpeg",
+      "RecordSetting_btn.png",
+      "vendor/**/*",
+      "!build"
+    ],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64", "universal"] }],
+      "icon": "Audio WAV Editor Transparent Sq Logo.png",
+      "category": "public.app-category.music",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Audio WAV Editor needs microphone access to record audio.",
+        "NSAudioCaptureUsageDescription": "Audio WAV Editor records system audio when you choose System audio as the input.",
+        "NSScreenCaptureUsageDescription": "Audio WAV Editor needs screen recording permission to capture system audio."
+      }
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }],
+      "icon": "Audio WAV Editor Transparent Sq Logo.png"
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
